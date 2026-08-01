@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para ti, mi amor 💜</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            overflow-x: hidden;
+            background: linear-gradient(180deg, 
+                #D4B5E8 0%, 
+                #E8C5D4 25%, 
+                #F5D5E0 40%, 
+                #F0E0E8 55%, 
+                #E0D5F0 70%, 
+                #C5D5F0 85%, 
+                #B5C8E8 100%);
+            min-height: 100vh;
+            position: relative;
+        }
+
+        .petal {
+            position: fixed;
+            top: -50px;
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(ellipse at center, #E8A0C0 0%, #D480A0 100%);
+            border-radius: 50% 0 50% 50%;
+            opacity: 0.7;
+            animation: fall linear infinite;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        .petal.purple {
+            background: radial-gradient(ellipse at center, #C9A0E8 0%, #A080C0 100%);
+        }
+
+        .petal.blue {
+            background: radial-gradient(ellipse at center, #A0C0E8 0%, #80A0C0 100%);
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-50px) rotate(0deg) translateX(0px);
+                opacity: 0;
+            }
+            10% { opacity: 0.7; }
+            90% { opacity: 0.7; }
+            100% {
+                transform: translateY(100vh) rotate(720deg) translateX(100px);
+                opacity: 0;
+            }
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            position: relative;
+        }
+
+        .bouquet {
+            width: 350px;
+            height: 300px;
+            margin-bottom: 40px;
+            animation: bloom 3s ease-out forwards, breathe 4s ease-in-out infinite 3s;
+            opacity: 0;
+            transform: scale(0.8);
+        }
+
+        @keyframes bloom {
+            0% {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes breathe {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+
+        .polaroids-container {
+            display: flex;
+            gap: 30px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .polaroid {
+            background: white;
+            padding: 15px 15px 40px 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            transform: rotate(-5deg);
+            transition: all 0.5s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .polaroid:nth-child(2) { transform: rotate(3deg); }
+        .polaroid:nth-child(3) { transform: rotate(-2deg); }
+
+        .polaroid:hover {
+            transform: rotate(0deg) scale(1.1);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+            z-index: 10;
+        }
+
+        .polaroid-img {
+            width: 180px;
+            height: 180px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .polaroid-caption {
+            position: absolute;
+            bottom: 10px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-family: 'Dancing Script', cursive;
+            font-size: 16px;
+            color: #6B4C7A;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .polaroid:hover .polaroid-caption { opacity: 1; }
+
+        .romantic-phrases {
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .phrase {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.2rem;
+            color: #6B4C7A;
+            margin: 20px 0;
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards;
+            text-shadow: 2px 2px 4px rgba(255,255,255,0.5);
+        }
+
+        .phrase:nth-child(1) { animation-delay: 1s; }
+        .phrase:nth-child(2) { animation-delay: 2s; }
+        .phrase:nth-child(3) { animation-delay: 3s; }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fairy-lights {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .light {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: radial-gradient(circle, #FFD700 0%, #FFA500 100%);
+            border-radius: 50%;
+            box-shadow: 0 0 10px #FFD700, 0 0 20px #FFA500;
+            animation: twinkle 2s ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.3); }
+        }
+
+        .scroll-section {
+            padding: 80px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 60vh;
+        }
+
+        .scroll {
+            background: linear-gradient(180deg, #F5E6D3 0%, #E8D5C0 50%, #F5E6D3 100%);
+            max-width: 700px;
+            width: 100%;
+            padding: 60px 50px;
+            border-radius: 10px;
+            box-shadow: 
+                0 10px 40px rgba(0,0,0,0.2),
+                inset 0 0 30px rgba(139, 90, 43, 0.1);
+            position: relative;
+            opacity: 0;
+            transform: scaleY(0.1);
+            transform-origin: top;
+            transition: all 1.5s ease;
+        }
+
+        .scroll.visible {
+            opacity: 1;
+            transform: scaleY(1);
+        }
+
+        .scroll::before,
+        .scroll::after {
+            content: '';
+            position: absolute;
+            left: -20px;
+            right: -20px;
+            height: 30px;
+            background: linear-gradient(90deg, #8B5A2B 0%, #A0703B 50%, #8B5A2B 100%);
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .scroll::before { top: -15px; }
+        .scroll::after { bottom: -15px; }
+
+        .scroll-content {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.4rem;
+            line-height: 1.8;
+            color: #4A3728;
+            text-align: center;
+        }
+
+        .scroll-content .title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.5rem;
+            color: #6B4C7A;
+            margin-bottom: 20px;
+        }
+
+        .wax-seal {
+            width: 60px;
+            height: 60px;
+            background: radial-gradient(circle at 30% 30%, #C06080 0%, #8B3A5A 100%);
+            border-radius: 50%;
+            margin: 30px auto 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .buttons-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin: 60px 0;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 35px;
+            background: linear-gradient(135deg, #C9A0E8 0%, #A080C0 100%);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(160, 128, 192, 0.4);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(160, 128, 192, 0.6);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .modal.active { display: flex; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #F5E6D3 0%, #E8D5C0 100%);
+            padding: 50px;
+            border-radius: 20px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            text-align: center;
+            position: relative;
+            animation: slideUp 0.5s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-content h3 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.5rem;
+            color: #6B4C7A;
+            margin-bottom: 30px;
+        }
+
+        .modal-content .phrase-item {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.4rem;
+            color: #4A3728;
+            line-height: 1.8;
+            margin: 25px 0;
+            padding: 20px;
+            background: rgba(255,255,255,0.5);
+            border-radius: 10px;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 30px;
+            cursor: pointer;
+            color: #6B4C7A;
+            background: none;
+            border: none;
+        }
+
+        .easter-egg {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(255,255,255,0.95);
+            padding: 40px 60px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            z-index: 3000;
+            display: none;
+            animation: popIn 0.5s ease;
+        }
+
+        .easter-egg.active { display: block; }
+
+        @keyframes popIn {
+            0% {
+                transform: translate(-50%, -50%) scale(0);
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(1);
+            }
+        }
+
+        .easter-egg p {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2rem;
+            color: #6B4C7A;
+            text-align: center;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 60px 20px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.3rem;
+            color: #6B4C7A;
+        }
+
+        .footer .initials {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3rem;
+            margin-top: 20px;
+            color: #A080C0;
+        }
+
+        @media (max-width: 768px) {
+            .bouquet { width: 250px; height: 220px; }
+            .phrase { font-size: 1.6rem; }
+            .polaroid-img { width: 140px; height: 140px; }
+            .scroll { padding: 40px 30px; }
+            .scroll-content { font-size: 1.1rem; }
+            .modal-content { padding: 30px 20px; }
+            .modal-content .phrase-item { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+    <div id="petals-container"></div>
+    <div class="fairy-lights" id="fairy-lights"></div>
+
+    <section class="hero">
+        <svg class="bouquet" viewBox="0 0 350 300" xmlns="http://www.w3.org/2000/svg">
+            <g id="hydrangea1">
+                <circle cx="100" cy="150" r="8" fill="#A080C0"/>
+                <circle cx="110" cy="145" r="8" fill="#B090D0"/>
+                <circle cx="95" cy="160" r="8" fill="#9070B0"/>
+                <circle cx="115" cy="155" r="8" fill="#A080C0"/>
+                <circle cx="105" cy="140" r="8" fill="#B090D0"/>
+                <circle cx="90" cy="150" r="8" fill="#9070B0"/>
+                <circle cx="120" cy="160" r="8" fill="#A080C0"/>
+                <circle cx="100" cy="165" r="8" fill="#B090D0"/>
+                <circle cx="85" cy="155" r="8" fill="#9070B0"/>
+                <circle cx="110" cy="170" r="8" fill="#A080C0"/>
+            </g>
+            
+            <g id="hydrangea2">
+                <circle cx="250" cy="130" r="8" fill="#B090D0"/>
+                <circle cx="260" cy="125" r="8" fill="#C0A0E0"/>
+                <circle cx="245" cy="140" r="8" fill="#A080C0"/>
+                <circle cx="265" cy="135" r="8" fill="#B090D0"/>
+                <circle cx="255" cy="120" r="8" fill="#C0A0E0"/>
+                <circle cx="240" cy="130" r="8" fill="#A080C0"/>
+                <circle cx="270" cy="140" r="8" fill="#B090D0"/>
+                <circle cx="250" cy="145" r="8" fill="#C0A0E0"/>
+                <circle cx="235" cy="135" r="8" fill="#A080C0"/>
+                <circle cx="260" cy="150" r="8" fill="#B090D0"/>
+            </g>
+
+            <g id="peony1">
+                <ellipse cx="175" cy="100" rx="25" ry="20" fill="#E8A0C0"/>
+                <ellipse cx="175" cy="100" rx="20" ry="15" fill="#F0B0D0"/>
+                <ellipse cx="175" cy="100" rx="15" ry="10" fill="#F8C0E0"/>
+                <ellipse cx="170" cy="95" rx="18" ry="14" fill="#E8A0C0" opacity="0.8"/>
+                <ellipse cx="180" cy="105" rx="18" ry="14" fill="#E8A0C0" opacity="0.8"/>
+                <circle cx="175" cy="100" r="5" fill="#FFD700"/>
+            </g>
+
+            <g id="peony2">
+                <ellipse cx="220" cy="180" rx="22" ry="18" fill="#F0B0D0"/>
+                <ellipse cx="220" cy="180" rx="18" ry="14" fill="#F8C0E0"/>
+                <ellipse cx="220" cy="180" rx="13" ry="10" fill="#FFD0E8"/>
+                <ellipse cx="215" cy="175" rx="16" ry="12" fill="#F0B0D0" opacity="0.8"/>
+                <ellipse cx="225" cy="185" rx="16" ry="12" fill="#F0B0D0" opacity="0.8"/>
+                <circle cx="220" cy="180" r="4" fill="#FFD700"/>
+            </g>
+
+            <ellipse cx="130" cy="200" rx="20" ry="10" fill="#8FA68E" transform="rotate(-30 130 200)"/>
+            <ellipse cx="200" cy="220" rx="20" ry="10" fill="#8FA68E" transform="rotate(20 200 220)"/>
+            <ellipse cx="160" cy="230" rx="18" ry="9" fill="#7A9679" transform="rotate(-10 160 230)"/>
+            <ellipse cx="240" cy="200" rx="18" ry="9" fill="#8FA68E" transform="rotate(40 240 200)"/>
+
+            <path d="M 100 170 Q 120 220 140 250" stroke="#6B8E6B" stroke-width="3" fill="none"/>
+            <path d="M 250 150 Q 230 200 210 240" stroke="#6B8E6B" stroke-width="3" fill="none"/>
+            <path d="M 175 120 Q 175 180 175 240" stroke="#6B8E6B" stroke-width="3" fill="none"/>
+            <path d="M 220 198 Q 215 220 200 245" stroke="#6B8E6B" stroke-width="3" fill="none"/>
+
+            <path d="M 140 240 Q 175 260 210 240" stroke="#A0C0E8" stroke-width="8" fill="none" stroke-linecap="round"/>
+            <path d="M 150 245 Q 175 270 200 245" stroke="#B0D0F0" stroke-width="6" fill="none" stroke-linecap="round"/>
+        </svg>
+
+        <div class="polaroids-container">
+            <div class="polaroid">
+                <!-- CAMBIA "foto1.jpg" POR LA RUTA DE TU PRIMERA FOTO -->
+                <img src="img/mochi1.jpg" alt="Mi solecito" class="polaroid-img">
+                <div class="polaroid-caption">Mi solecito</div>
+            </div>
+            <div class="polaroid">
+                <!-- CAMBIA "foto2.jpg" POR LA RUTA DE TU SEGUNDA FOTO -->
+                <img src="img/mochi2.jpg" alt="Mi mochi" class="polaroid-img">
+                <div class="polaroid-caption">Mi mochi</div>
+            </div>
+            <div class="polaroid">
+                <!-- CAMBIA "foto3.jpg" POR LA RUTA DE TU TERCERA FOTO -->
+                <img src="img/mochi3.jpg" alt="Mi eucalipta" class="polaroid-img">
+                <div class="polaroid-caption">Mi eucalipta</div>
+            </div>
+        </div>
+
+        <div class="romantic-phrases">
+            <p class="phrase">Para siempre comienza contigo, mi swampi</p>
+            <p class="phrase">Eres mi hola favorito y mi adiós más difícil, vrili</p>
+            <p class="phrase">El amor es la magia silenciosa en los días ordinarios, milaneso</p>
+        </div>
+    </section>
+
+    <section class="scroll-section">
+        <div class="scroll" id="scroll">
+            <div class="scroll-content">
+                <h3 class="title">Para Gabriela Avril</h3>
+                <p>
+                    Mi solecito, cada momento contigo se siente como una página de una historia que nunca supe que estaba destinado a escribir. 
+                    Tu risa es mi sonido favorito, tu presencia mi lugar más seguro. 
+                    Hoy, y todos los días, te elijo, te aprecio, te celebro. 
+                    Feliz Día de la Novia, mi eucalipta hermosa.
+                </p>
+                <div class="wax-seal">💜</div>
+            </div>
+        </div>
+    </section>
+
+    <div class="buttons-container">
+        <button class="btn" onclick="openModal('love-note')">💌 Nota para mi mochi</button>
+        <button class="btn" onclick="openModal('phrases')">Pensamientos para mi vrili</button>
+    </div>
+
+    <div class="modal" id="love-note-modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal('love-note')">&times;</button>
+            <h3>Para mi mochi</h3>
+            <p style="font-family: 'Dancing Script', cursive; font-size: 1.4rem; color: #4A3728; line-height: 1.8;">
+                En un universo de variables infinitas y caminos impredecibles, 
+                mi sistema siempre converge en ti, mi swampi. No importan las condiciones iniciales, 
+                los errores de ejecución o los obstáculos del entorno; 
+                el estado final de mi vida es, y será siempre, amarte. 
+                Te amo equifinalmente, Gabriela Avril. 💜
+            </p>
+        </div>
+    </div>
+
+    <div class="modal" id="phrases-modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal('phrases')">&times;</button>
+            <h3>Lo que siento por ti, vrili</h3>
+            
+            <div class="phrase-item">
+                <strong style="color: #6B4C7A; font-size: 1.2rem;">La Equifinalidad del Corazón</strong><br><br>
+                Pude haber nacido en otro tiempo, haber tomado otras calles, haber cometido otros errores... 
+                pero todos los caminos del universo, sin importar cuán distintos fueran, 
+                habrían convergido inevitablemente en ti, mi solecito. 
+                Porque no fue casualidad encontrarte; fue el único destino posible para mi alma. 
+                Te amo equifinalmente, eucalipta.
+            </div>
+
+            <div class="phrase-item">
+                <strong style="color: #6B4C7A; font-size: 1.2rem;">El Todo que nos Trasciende</strong><br><br>
+                Antes de ti, creía entender el mundo como partes separadas: el día y la noche, 
+                la razón y el sentimiento, tú y yo. Pero llegaste, mi mochi, y me enseñaste que el verdadero 
+                significado no está en las piezas, sino en la conexión invisible que las une. 
+                Contigo, el todo es infinitamente más hermoso que la suma de nuestras soledades, vrili.
+            </div>
+
+            <div class="phrase-item">
+                <strong style="color: #6B4C7A; font-size: 1.2rem;">La Retroalimentación del Alma</strong><br><br>
+                Nuestro amor no es una línea recta; es un círculo sagrado que se nutre de sí mismo. 
+                Cada gesto tuyo, swampi, me inspira a ser mejor, y cada esfuerzo mío busca devolverte un poco 
+                de la luz que tú me das. Es un ciclo perfecto sin principio ni fin, 
+                donde lo que damos regresa multiplicado, milaneso.
+            </div>
+
+            <div class="phrase-item">
+                <strong style="color: #6B4C7A; font-size: 1.2rem;">La Sostenibilidad del Sentimiento</strong><br><br>
+                No te amo con la intensidad efímera de una tormenta, 
+                sino con la constancia silenciosa de un río que siempre vuelve a su cauce, Gabriela Avril. 
+                Es un amor que no se agota, que no quema, que nutre. 
+                Un amor sostenible que puede durar todas las vidas que tengamos por delante, mi eucalipta.
+            </div>
+
+            <div class="phrase-item">
+                <strong style="color: #6B4C7A; font-size: 1.2rem;">El Orden en el Caos</strong><br><br>
+                El mundo es complejo, impredecible, a veces caótico. 
+                Pero dentro de ese desorden infinito, tú eres mi patrón constante, mi solecito, 
+                mi variable que todo lo organiza, la certeza que da sentido a todas las demás. 
+                En un universo de incertidumbres, tú eres mi única verdad necesaria, vrili.
+            </div>
+        </div>
+    </div>
+
+    <div class="easter-egg" id="easter-egg">
+        <p>Mi mochi, eres mi azul favorito en un mundo de grises 💙</p>
+    </div>
+
+    <footer class="footer">
+        <p>Este jardín no tiene última flor, porque nuestro amor siempre florece, swampi.</p>
+        <div class="initials">M & G 💜</div>
+    </footer>
+
+    <script>
+        function createPetals() {
+            const container = document.getElementById('petals-container');
+            const colors = ['', 'purple', 'blue'];
+            
+            setInterval(() => {
+                const petal = document.createElement('div');
+                petal.className = `petal ${colors[Math.floor(Math.random() * colors.length)]}`;
+                petal.style.left = Math.random() * 100 + '%';
+                petal.style.animationDuration = (Math.random() * 5 + 5) + 's';
+                petal.style.animationDelay = Math.random() * 2 + 's';
+                petal.style.width = (Math.random() * 15 + 10) + 'px';
+                petal.style.height = petal.style.width;
+                container.appendChild(petal);
+                
+                setTimeout(() => {
+                    petal.remove();
+                }, 10000);
+            }, 500);
+        }
+
+        function createFairyLights() {
+            const container = document.getElementById('fairy-lights');
+            const positions = [
+                {top: '10%', left: '5%'},
+                {top: '15%', left: '95%'},
+                {top: '50%', left: '2%'},
+                {top: '55%', left: '98%'},
+                {top: '80%', left: '10%'},
+                {top: '85%', left: '90%'},
+                {top: '30%', left: '50%'},
+                {top: '70%', left: '50%'}
+            ];
+            
+            positions.forEach((pos, index) => {
+                const light = document.createElement('div');
+                light.className = 'light';
+                light.style.top = pos.top;
+                light.style.left = pos.left;
+                light.style.animationDelay = (index * 0.3) + 's';
+                container.appendChild(light);
+            });
+        }
+
+        function handleScroll() {
+            const scroll = document.getElementById('scroll');
+            const rect = scroll.getBoundingClientRect();
+            const windowHeight = window.innerHeight;
+            
+            if (rect.top < windowHeight * 0.8) {
+                scroll.classList.add('visible');
+            }
+        }
+
+        function openModal(type) {
+            document.getElementById(`${type}-modal`).classList.add('active');
+        }
+
+        function closeModal(type) {
+            document.getElementById(`${type}-modal`).classList.remove('active');
+        }
+
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.classList.remove('active');
+            }
+        }
+
+        document.addEventListener('keydown', function(event) {
+            if (event.key.toLowerCase() === 'a') {
+                const easterEgg = document.getElementById('easter-egg');
+                easterEgg.classList.add('active');
+                
+                setTimeout(() => {
+                    easterEgg.classList.remove('active');
+                }, 3000);
+            }
+        });
+
+        window.addEventListener('load', () => {
+            createPetals();
+            createFairyLights();
+        });
+
+        window.addEventListener('scroll', handleScroll);
+    </script>
+</body>
+</html>
